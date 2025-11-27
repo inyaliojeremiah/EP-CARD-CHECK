@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Validity Page</title>
+    <style>
+        /* Overall page layout */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to right, #6a11cb, #2575fc); /* Colorful gradient background */
+            color: white;
+            text-align: center;
+        }
+
+        /* Container for the message and QR code */
+        .container {
+            background-color: rgba(0, 0, 0, 0.6); /* Semi-transparent background for the container */
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        /* Styling the message */
+        .message {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            animation: fadeIn 2s ease-out; /* Fade-in animation */
+        }
+
+        /* QR Code container */
+        .qr-code {
+            margin-top: 20px;
+            animation: slideUp 1s ease-out;
+        }
+
+        /* Fade-in animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Slide-up animation for QR code */
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Mobile responsiveness */
+        @media screen and (max-width: 600px) {
+            .message {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="message">
+            CARD VALID TILL 8TH DECEMBER 2025
+        </div>
+        <div class="qr-code" id="qr-code"></div>
+    </div>
+
+    <!-- Include QRCode.js library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+
+    <script>
+        // QR code content (replace this with a URL or any text you'd like to encode)
+        const qrText = 'https://your-username.github.io/card-validity/'; // Replace with your GitHub Pages URL
+
+        // Generate QR code
+        QRCode.toCanvas(document.getElementById('qr-code'), qrText, function(error) {
+            if (error) console.error(error);
+            console.log('QR code generated!');
+        });
+    </script>
+</body>
+</html>
+``
